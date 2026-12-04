@@ -867,12 +867,18 @@
 
 @----------------------------------------------------------------------------
 @
+@ Mark each callable entry as a Thumb function so newer linkers can resolve
+@ Cortex-M calls without an unknown ARM/Thumb destination type.
+@
 @ void KeccakF1600_Initialize( void )
 @
 .align 8
 .global   KeccakF1600_Initialize
+.type KeccakF1600_Initialize, %function
+.thumb_func
 KeccakF1600_Initialize:
 	bx		lr
+.size KeccakF1600_Initialize, .-KeccakF1600_Initialize
 
 
 
@@ -882,6 +888,8 @@ KeccakF1600_Initialize:
 @
 .align 8
 .global   KeccakF1600_StateXORBytes
+.type KeccakF1600_StateXORBytes, %function
+.thumb_func
 KeccakF1600_StateXORBytes:
 	cbz		r3, KeccakF1600_StateXORBytes_Exit1
 	push	{r4 - r8, lr}							@ then
@@ -913,6 +921,7 @@ KeccakF1600_StateXORBytes_Exit:
 	pop		{r4 - r8, pc}
 KeccakF1600_StateXORBytes_Exit1:
 	bx		lr
+.size KeccakF1600_StateXORBytes, .-KeccakF1600_StateXORBytes
 
 
 @----------------------------------------------------------------------------
@@ -931,6 +940,8 @@ KeccakF1600_StateXORBytes_Exit1:
 @ Changed: r2-r7
 @
 .align 8
+.type __KeccakF1600_StateXORLanes, %function
+.thumb_func
 __KeccakF1600_StateXORLanes:
 __KeccakF1600_StateXORLanes_LoopAligned:
 	ldr		r4, [r1], #4
@@ -941,6 +952,7 @@ __KeccakF1600_StateXORLanes_LoopAligned:
 	subs	r2, r2, #1
 	bne		__KeccakF1600_StateXORLanes_LoopAligned
 	bx		lr
+.size __KeccakF1600_StateXORLanes, .-__KeccakF1600_StateXORLanes
 
 
 @----------------------------------------------------------------------------
@@ -960,6 +972,8 @@ __KeccakF1600_StateXORLanes_LoopAligned:
 @  Changed: r2-r7
 @
 .align 8
+.type __KeccakF1600_StateXORBytesInLane, %function
+.thumb_func
 __KeccakF1600_StateXORBytesInLane:
 	movs	r4, #0
 	movs	r5, #0
@@ -975,6 +989,7 @@ __KeccakF1600_StateXORBytesInLane_Loop:
 	toBitInterleaving	r4, r5, r6, r7, r3, 0
 	strd	r6, r7, [r0], #8
 	bx		lr
+.size __KeccakF1600_StateXORBytesInLane, .-__KeccakF1600_StateXORBytesInLane
 
 
 
@@ -985,6 +1000,8 @@ __KeccakF1600_StateXORBytesInLane_Loop:
 @
 .align 8
 .global   KeccakF1600_StateExtractBytes
+.type KeccakF1600_StateExtractBytes, %function
+.thumb_func
 KeccakF1600_StateExtractBytes:
 	cbz		r3, KeccakF1600_StateExtractBytes_Exit1	@ .if length != 0
 	push	{r4 - r8, lr}							@ then
@@ -1016,6 +1033,7 @@ KeccakF1600_StateExtractBytes_Exit:
 	pop		{r4 - r8, pc}
 KeccakF1600_StateExtractBytes_Exit1:
 	bx		lr
+.size KeccakF1600_StateExtractBytes, .-KeccakF1600_StateExtractBytes
 
 
 @----------------------------------------------------------------------------
@@ -1034,6 +1052,8 @@ KeccakF1600_StateExtractBytes_Exit1:
 @ Changed: r2-r5
 @
 .align 8
+.type __KeccakF1600_StateExtractLanes, %function
+.thumb_func
 __KeccakF1600_StateExtractLanes:
 __KeccakF1600_StateExtractLanes_LoopAligned:
 	ldrd	r4, r5, [r0], #8
@@ -1043,6 +1063,7 @@ __KeccakF1600_StateExtractLanes_LoopAligned:
 	str		r5, [r1], #4
 	bne		__KeccakF1600_StateExtractLanes_LoopAligned
 	bx		lr
+.size __KeccakF1600_StateExtractLanes, .-__KeccakF1600_StateExtractLanes
 
 
 @----------------------------------------------------------------------------
@@ -1062,6 +1083,8 @@ __KeccakF1600_StateExtractLanes_LoopAligned:
 @  Changed: r2-r6
 @
 .align 8
+.type __KeccakF1600_StateExtractBytesInLane, %function
+.thumb_func
 __KeccakF1600_StateExtractBytesInLane:
 	ldrd	r4, r5, [r0], #8
 	fromBitInterleaving	r4, r5, r6
@@ -1074,6 +1097,7 @@ __KeccakF1600_StateExtractBytesInLane_Loop:
 	bne		__KeccakF1600_StateExtractBytesInLane_Loop
 	add		sp, #8
 	bx		lr
+.size __KeccakF1600_StateExtractBytesInLane, .-__KeccakF1600_StateExtractBytesInLane
 
 
 
@@ -1118,6 +1142,8 @@ KeccakF1600_StatePermute_RoundConstantsWithTerminator:
 @
 .align 8
 .global   KeccakF1600_StatePermute
+.type KeccakF1600_StatePermute, %function
+.thumb_func
 KeccakF1600_StatePermute:
 	adr		r1, KeccakF1600_StatePermute_RoundConstantsWithTerminator
 	push	{ r4 - r12, lr }
@@ -1131,4 +1157,5 @@ KeccakF1600_StatePermute_RoundLoop:
 	bne		KeccakF1600_StatePermute_RoundLoop
 	add		sp, #mSize
 	pop		{ r4 - r12, pc }
+.size KeccakF1600_StatePermute, .-KeccakF1600_StatePermute
 

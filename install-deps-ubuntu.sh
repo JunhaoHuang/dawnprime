@@ -50,6 +50,7 @@ packages=(
 	gcc-arm-none-eabi
 	binutils-arm-none-eabi
 	libnewlib-arm-none-eabi
+	libssl-dev
 	python3
 	qemu-system-arm
 )

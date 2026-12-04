@@ -1,7 +1,8 @@
 ARCH_FLAGS += -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16
 
 CPPFLAGS += -DMPS2_AN386
-CFLAGS += $(ARCH_FLAGS)
+# The CMSIS peripheral headers use C11 anonymous unions.
+CFLAGS += $(ARCH_FLAGS) -std=c11
 LDFLAGS += \
 	$(ARCH_FLAGS) \
 	--specs=nosys.specs \

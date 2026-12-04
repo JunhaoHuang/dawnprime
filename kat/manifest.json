@@ -1,0 +1,50 @@
+{
+  "cases": 100,
+  "files": {
+    "DAWN_Prime_128.rsp": "75e847ee673e91da356206d2d644ab4426e12bce18a2391095c86f25843b9f87",
+    "DAWN_Prime_256.rsp": "f7b0f21a391838a2d4cae50462f3c5af43b9978b83bd87631b27df52b229c139"
+  },
+  "format_version": 1,
+  "generator": {
+    "cflags": "-O2",
+    "compiler": "gcc.real (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "hash_backend": "OpenSSL EVP SHA3-256 and SHAKE256",
+    "implementation": "ref"
+  },
+  "randombytes": "SHAKE256(seed || LE64(call_index), requested_length); reset call_index to 0 for each record",
+  "rejection": "ct_reject = ct with bit 0 of byte 0 flipped; ss_reject = SHA3-256(z || ct_reject)[:ss_bytes]",
+  "seed": "LE32(count) || bytes 0x04 through 0x3f (64 bytes total)",
+  "source_sha256": {
+    "common/fips202.h": "6b547e0e48ec6cf7af41ab6b2922ad7f88161bb5f290d2489f58c6b533b60b13",
+    "common/hal.h": "8a0d83349c0cebc373befa39df8a9659022ee26084f58f035853ce3ab4b78888",
+    "common/randombytes.h": "7ae401d4d5eeb41bfa738d1281d57da3f78f915ca94388d89f4f33cbe6a3fe1e",
+    "crypto_kem/DAWN_Prime_128/ref/KEM_AlgorithmInstance.c": "17eb097cdd3b89879e6eabf7d9ce8f87e4cf528ea5f5127a922a4a43de25a00b",
+    "crypto_kem/DAWN_Prime_128/ref/KEM_AlgorithmInstance.h": "de4f79cc6d0bb7c81617013f5425a7f577598627595773e63b31aac28256a825",
+    "crypto_kem/DAWN_Prime_128/ref/ntt.c": "f65cdb9dc8322b71cc3bde9e6d10bd0f1de569bda71c64e92c9a88e453566e17",
+    "crypto_kem/DAWN_Prime_128/ref/ntt.h": "8cdcc3948b958e656a30c0f74265d0e86c141894239aa8d5fa09de2ea8954a75",
+    "crypto_kem/DAWN_Prime_128/ref/params.h": "cd741619d5325da690f0f5ad628fbf4b1b8418c595f391f8b4f24f913d3af052",
+    "crypto_kem/DAWN_Prime_128/ref/pke.c": "d51fb84fac4393a94441d44a5b1b751d79bea4ba1a6eb8ba1c17f7d1c99e7b27",
+    "crypto_kem/DAWN_Prime_128/ref/pke.h": "9785c2035dd62451a43928e80ffed5a70cf16dd36acb5aac68732691cca103f6",
+    "crypto_kem/DAWN_Prime_128/ref/poly.c": "3789cf8fc3742729ba2c750dd691fd7c060a0d2f490fa55bd16e2a8568f316b3",
+    "crypto_kem/DAWN_Prime_128/ref/poly.h": "48a7de66dbf83269e3aae2201fecaddf19e9fb9b4105d6c40c9bc8936b5d4ccc",
+    "crypto_kem/DAWN_Prime_128/ref/sample.c": "a14a49d148f4495f937bf5648cb0847f53d92a0d65a7d1df452322a8c036b1e1",
+    "crypto_kem/DAWN_Prime_128/ref/sample.h": "d3a96c307d6734553c14e165eb382a0a9febd2687c6bffda920218bef1c4aa62",
+    "crypto_kem/DAWN_Prime_128/ref/symmetric.c": "8924c50cd1d878cd7131bfaa59587804f402e7df00ce620bd5df34a4140f5ac9",
+    "crypto_kem/DAWN_Prime_128/ref/symmetric.h": "7167e651d9cf654f73e5ae6db433e41765705d7c7ad46018a8aee30984cde1e9",
+    "crypto_kem/DAWN_Prime_256/ref/KEM_AlgorithmInstance.c": "2e5441b48a4dbae80d85e69a86acee7bbe51aecac2e3bc9422c875beb9018480",
+    "crypto_kem/DAWN_Prime_256/ref/KEM_AlgorithmInstance.h": "1523cbfeb2cbf962fb764e680fb075b4691450d968ceaf9425e5324a7deda43e",
+    "crypto_kem/DAWN_Prime_256/ref/ntt.c": "015f8f08f5bfce628f6878b7de487d9f5bcb1a927224d26c3bf05f4488add042",
+    "crypto_kem/DAWN_Prime_256/ref/ntt.h": "fbb22d668bf18a37904626455d9418a009fbf300f88649aa785e4f723d2eb5f0",
+    "crypto_kem/DAWN_Prime_256/ref/params.h": "7de17c0b6fd2640897cf52b0ba05bfffbdd81518fdcbc0af748f5d183b6dfeb3",
+    "crypto_kem/DAWN_Prime_256/ref/pke.c": "5ee751f1f42187b5b2afb71881799122287e7b434d7e32b2b66765d939b82fa8",
+    "crypto_kem/DAWN_Prime_256/ref/pke.h": "20c5be4dace82a9f7076e0d23c64e4f8a143bb6e1cd26f01f908f72022c5fa0c",
+    "crypto_kem/DAWN_Prime_256/ref/poly.c": "c26b7fe11da29852432420c911aa5797d6ff6d26ba5f6a8d17e8a7d77015da0d",
+    "crypto_kem/DAWN_Prime_256/ref/poly.h": "ae6a886830496558f700c435d133a8380ce5e6c990d777810dfba01e8e8fc634",
+    "crypto_kem/DAWN_Prime_256/ref/sample.c": "494c76002a77d9f36112e1cbb2cd841c0151c7a8e00d183c1368a28419c46e44",
+    "crypto_kem/DAWN_Prime_256/ref/sample.h": "e12c4605846baa1d9f894f171f738a8aed37cdcff8fdb76a9724ef7c432937ed",
+    "crypto_kem/DAWN_Prime_256/ref/symmetric.c": "f326006bfca9a4e463c259986947bebd261424551c4c30d1f20873a97ce82cff",
+    "crypto_kem/DAWN_Prime_256/ref/symmetric.h": "ae28bcd8a8aa8279b19f1d581f28d50766a4cd49845ba07c2400b4c5a7c36b26",
+    "crypto_kem/kat.c": "2b135fc813a9af196958fb8ce2bf905f1739deab620c92611d6088d65024587d",
+    "hostside/kat_host.c": "d801feb151dcdc604910754c19bbb166464da761517c8de13be5e45c2fd64948"
+  }
+}

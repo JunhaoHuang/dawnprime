@@ -462,9 +462,9 @@ void FastInversion(int16_t *f_inv, int16_t *f)
     /*
      * Level n = 64
      */
-    memset(tmp, 0, 64 * sizeof(int16_t));
     for (i = 0; i < 64; i++)
     {
+        tmp[i] = 0;
         for (j = i; j < DAWNP_N4; j += 64)
         {
             tmp[i] ^= k[j];
