@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 or CC0-1.0
 /* Deterministic artifact KATs. This RNG is for this test app only. */
+#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "KEM_AlgorithmInstance.h"
@@ -32,11 +32,48 @@ int randombytes(uint8_t *output, size_t length)
     return 0;
 }
 
+/* Lines are formatted without the printf family: the board builds provide no
+ * stdio system calls, so snprintf would not link there. Both helpers return
+ * the number of characters written and do not terminate the string.
+ */
+static size_t put_str(char *out, const char *str)
+{
+    size_t length = strlen(str);
+    memcpy(out, str, length);
+    return length;
+}
+
+static size_t put_unsigned(char *out, unsigned value)
+{
+    char digits[3 * sizeof(value)];
+    size_t length = 0;
+    do {
+        digits[length++] = (char)('0' + value % 10);
+        value /= 10;
+    } while (value != 0);
+    for (size_t i = 0; i < length; ++i) {
+        out[i] = digits[length - 1 - i];
+    }
+    return length;
+}
+
+/* Sends "<prefix><value><suffix>" as one line. */
+static void send_unsigned_line(const char *prefix, unsigned value, const char *suffix)
+{
+    char line[80];
+    size_t offset = put_str(line, prefix);
+    offset += put_unsigned(line + offset, value);
+    offset += put_str(line + offset, suffix);
+    line[offset] = '\0';
+    hal_send_str(line);
+}
+
 static void print_hex(const char *label, const uint8_t *bytes, size_t length)
 {
     static const char hex[] = "0123456789ABCDEF";
     static char line[2 * (DAWNP_SECREKEY_LEN_BYTES) + 32];
-    size_t offset = (size_t)snprintf(line, sizeof(line), "%s = ", label);
+    size_t offset = put_str(line, label);
+    offset += put_str(line + offset, " = ");
     for (size_t i = 0; i < length; ++i) {
         line[offset + 2 * i] = hex[bytes[i] >> 4];
         line[offset + 2 * i + 1] = hex[bytes[i] & 15];
@@ -63,12 +100,10 @@ int main(void)
     static uint8_t rejection_input[DAWNP_SHAREDKEY_LEN_BYTES + DAWNP_CIPHERTEXT_LEN_BYTES];
     uint8_t rejection_hash[32];
     unsigned long long pk_len, sk_len, ct_len, ss_len, dec_len;
-    char line[80];
 
     hal_setup(CLOCK_FAST);
     hal_send_str("==========================");
-    snprintf(line, sizeof(line), "# DAWN_Prime_%u KAT v1", (unsigned)(DAWNP_N / 4));
-    hal_send_str(line);
+    send_unsigned_line("# DAWN_Prime_", (unsigned)(DAWNP_N / 4), " KAT v1");
     hal_send_str("");
 
     for (unsigned count = 0; count < ITERATIONS; ++count) {
@@ -80,8 +115,7 @@ int main(void)
             kat_seed[i] = (uint8_t)((uint32_t)count >> (8 * i));
         }
         kat_call = 0;
-        snprintf(line, sizeof(line), "count = %u", count);
-        hal_send_str(line);
+        send_unsigned_line("count = ", count, "");
         print_hex("seed", kat_seed, sizeof(kat_seed));
 
         if (kem_keygen(pk, &pk_len, sk, &sk_len) != 0 ||

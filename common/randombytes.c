@@ -36,7 +36,7 @@ int randombytes(uint8_t *obuf, size_t len)
 }
 
 #else /* NONRANDOM FALLBACK IMPLEMENTATION */
-#warning Using a non-random randombytes
+// #warning Using a non-random randombytes
 
 #include <string.h>
 

@@ -25,7 +25,7 @@
     "crypto_kem/DAWN_Prime_128/ref/params.h": "cd741619d5325da690f0f5ad628fbf4b1b8418c595f391f8b4f24f913d3af052",
     "crypto_kem/DAWN_Prime_128/ref/pke.c": "d51fb84fac4393a94441d44a5b1b751d79bea4ba1a6eb8ba1c17f7d1c99e7b27",
     "crypto_kem/DAWN_Prime_128/ref/pke.h": "9785c2035dd62451a43928e80ffed5a70cf16dd36acb5aac68732691cca103f6",
-    "crypto_kem/DAWN_Prime_128/ref/poly.c": "3789cf8fc3742729ba2c750dd691fd7c060a0d2f490fa55bd16e2a8568f316b3",
+    "crypto_kem/DAWN_Prime_128/ref/poly.c": "38f8d4d7507752b78ad5b0ace27338671c8926eefa9d3084f638112d02ba6185",
     "crypto_kem/DAWN_Prime_128/ref/poly.h": "48a7de66dbf83269e3aae2201fecaddf19e9fb9b4105d6c40c9bc8936b5d4ccc",
     "crypto_kem/DAWN_Prime_128/ref/sample.c": "a14a49d148f4495f937bf5648cb0847f53d92a0d65a7d1df452322a8c036b1e1",
     "crypto_kem/DAWN_Prime_128/ref/sample.h": "d3a96c307d6734553c14e165eb382a0a9febd2687c6bffda920218bef1c4aa62",
@@ -38,13 +38,13 @@
     "crypto_kem/DAWN_Prime_256/ref/params.h": "7de17c0b6fd2640897cf52b0ba05bfffbdd81518fdcbc0af748f5d183b6dfeb3",
     "crypto_kem/DAWN_Prime_256/ref/pke.c": "5ee751f1f42187b5b2afb71881799122287e7b434d7e32b2b66765d939b82fa8",
     "crypto_kem/DAWN_Prime_256/ref/pke.h": "20c5be4dace82a9f7076e0d23c64e4f8a143bb6e1cd26f01f908f72022c5fa0c",
-    "crypto_kem/DAWN_Prime_256/ref/poly.c": "c26b7fe11da29852432420c911aa5797d6ff6d26ba5f6a8d17e8a7d77015da0d",
+    "crypto_kem/DAWN_Prime_256/ref/poly.c": "b86cb653eb7e97a5fdfe694d65b21279cde874a0b9cb18704798b4c4aa02b13f",
     "crypto_kem/DAWN_Prime_256/ref/poly.h": "ae6a886830496558f700c435d133a8380ce5e6c990d777810dfba01e8e8fc634",
     "crypto_kem/DAWN_Prime_256/ref/sample.c": "494c76002a77d9f36112e1cbb2cd841c0151c7a8e00d183c1368a28419c46e44",
     "crypto_kem/DAWN_Prime_256/ref/sample.h": "e12c4605846baa1d9f894f171f738a8aed37cdcff8fdb76a9724ef7c432937ed",
     "crypto_kem/DAWN_Prime_256/ref/symmetric.c": "f326006bfca9a4e463c259986947bebd261424551c4c30d1f20873a97ce82cff",
     "crypto_kem/DAWN_Prime_256/ref/symmetric.h": "ae28bcd8a8aa8279b19f1d581f28d50766a4cd49845ba07c2400b4c5a7c36b26",
-    "crypto_kem/kat.c": "2b135fc813a9af196958fb8ce2bf905f1739deab620c92611d6088d65024587d",
+    "crypto_kem/kat.c": "1e08532e8b7d9126bf43c333b076b66903774a4447e0d12100318ae5c7d85e95",
     "hostside/kat_host.c": "d801feb151dcdc604910754c19bbb166464da761517c8de13be5e45c2fd64948"
   }
 }
